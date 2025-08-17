@@ -1,26 +1,69 @@
 # Exam Generator
-Automatic and manual exam generator with an sql intergrated data base using MVC design pattern.
-This project was a course project for "OOP introduction" where we were asked to develop a software for generating tests from a pool of questions.
-The pool of questions is made by the user, and the test generator can be manual where the user chooses the questions manually, or automatic where the questions are chose randomally.
-In the original project the pool of questions and tests generated were saved in data structers, and JAVAFX was used for user experience.
-The original project is in the folder "Original project"
 
-In the second year we were asked in the course "Data Bases" to intergrate an SQL data base into our original project.
-I implemented this intergration by directing all contruction of questions and tests to the SQL data base, every action that was made through the objects classes in the original project were now made directly with the SQL data base, this include adding questions, creating tests, changing wording of questions or answers, verifying that prerequisites are met before adding new data to the data base and so on.
+Automatic **manual & random** exam generator backed by **MySQL**, implemented with the **MVC** design pattern.  
 
-----Prerequisites----
+---
 
-No duplicateed questions, this mean wording of questions can't be identical unless the questions are different types (Open/close questions)
-For close questions : must have at least 4 answers, no duplicated answers, and 2 more answers are always added to every close questions whice are "all answers are correct" and "None of the answers are correct".
+## ✨ Features
 
+- Build and manage a **question bank** (open-ended & multiple-choice).
+- **Manual** exam generation (user selects questions).
+- **Automatic** exam generation (random selection with rules).
+- **Validation rules** to keep data consistent (see below).
+- **JavaFX** UI for a desktop experience.
+- **MySQL** persistence via JDBC (`Query` class).
 
-----Important information for running the software----
+> The original in-memory implementation lives in `Original project/`.  
+> The DB-backed version redirects operations to MySQL via `Query`.
+
+---
+
+## 🧱 Architecture (MVC)
+
+- **Model** — domain entities (Question, Answer, Exam) + data access.
+- **View** — JavaFX UI (FXML/controls).
+- **Controller** — orchestrates user actions, validation, and services.
+
+---
+
+## ✅ Validation Rules
+
+- **No duplicate questions**: identical wording is not allowed *unless* the types differ (Open vs American).
+- **American Questions**:
+  - At least **4 unique** answer options.
+  - Auto-add two options:
+    - “**All answers are correct**”
+    - “**None of the answers are correct**”
+
+---
+
+## 🛠 Tech Stack
+
+- **Language:** Java  
+- **UI:** JavaFX  
+- **Database:** MySQL  
+- **Persistence:** JDBC (MySQL Connector/J)  
+- **Pattern:** MVC
+
+---
+
+## 📦 Prerequisites
+
+- **JDK** 11+  
+- **JavaFX SDK**  
+- **MySQL Server** + **MySQL Workbench**  
+- **MySQL Connector/J** (on classpath)
+
+---
+
+## 🗄️ Database Setup
 
 This software works with a local MySql Data base, so to run the software independently one must first create the data base using MySql workbench with the the code in the "MySqlCode" folder.
-Query class found in the folder "module" is the class with all related functions to the DB.  the connection with DB is created in the function "createConnector".(you'll need to change the information there to your mysql local information)
+Query class found in the folder "module" is the class with all related functions to the DB. The connection with DB is created in the function "createConnector" (you'll need to change the information there to your mysql local information).
 
 Program flow with data base:
 
 from the controller class in controller folder we are calling functions in the "operating system module" class ---->  "operating system module" functions related to the DB are calling the relevant functions in the Query class.
 
-This program is using the JavaFX library.
+
+
